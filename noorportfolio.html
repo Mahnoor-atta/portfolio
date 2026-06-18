@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahnoor Arain — Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@500;600&family=Fira+Code:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff9f4;--pink:#f7d3de;--lilac:#e6dcf3;--mint:#d9efdf;--peach:#fbe3cf;
+  --ink:#3a2e2a;--muted:#8a7a72;--faint:#e3d6cc;--card:#ffffff;
+  --serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;--script:'Caveat',cursive;--mono:'Fira Code',monospace;
+}
+html {
+  scroll-behavior: smooth;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;position:relative}
+
+/* Fluid Main Container - Widened to standard desktop width */
+.wrap{
+  max-width: 1100px;
+  padding: 0 2rem 3rem;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Falling Cherry Blossom Petals Container */
+.cherry-blossom-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Base petal styling with a Sakura petal shape */
+.petal {
+  position: absolute;
+  top: -20px;
+  background: linear-gradient(135deg, #ffd1dc, #ff9ebb);
+  border-radius: 15px 2px 15px 15px;
+  opacity: 0.8;
+  transform-origin: left top;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(0, -20px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(120px, 105vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* Individual falling rules */
+.p1 { left: 8%; width: 10px; height: 12px; animation: fall 12s linear infinite; animation-delay: 0s; }
+.p2 { left: 22%; width: 14px; height: 16px; animation: fall 16s linear infinite; animation-delay: 2s; }
+.p3 { left: 38%; width: 8px; height: 10px; animation: fall 10s linear infinite; animation-delay: 4s; }
+.p4 { left: 52%; width: 12px; height: 14px; animation: fall 14s linear infinite; animation-delay: 1s; }
+.p5 { left: 68%; width: 15px; height: 18px; animation: fall 18s linear infinite; animation-delay: 5s; }
+.p6 { left: 82%; width: 10px; height: 12px; animation: fall 13s linear infinite; animation-delay: 3s; }
+.p7 { left: 94%; width: 12px; height: 14px; animation: fall 15s linear infinite; animation-delay: 7s; }
+.p8 { left: 16%; width: 11px; height: 13px; animation: fall 11s linear infinite; animation-delay: 6s; }
+.p9 { left: 48%; width: 16px; height: 19px; animation: fall 17s linear infinite; animation-delay: 8s; }
+.p10 { left: 78%; width: 9px; height: 11px; animation: fall 9s linear infinite; animation-delay: 2.5s; }
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;border-bottom:1px solid var(--faint);position:relative;z-index:4}
+.logo{font-family:var(--script);font-size:22px;font-weight:600}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:12.5px;color:var(--muted);text-decoration:none;cursor:pointer;transition:color 0.2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* Expanded Hero Section */
+.hero{padding:6rem 0 5rem;position:relative;display:flex;align-items:center}
+.hero-inner{position:relative;z-index:3;max-width:750px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:#5a7a3f;background:#e3f0d8;padding:4px 10px;border-radius:100px;margin-bottom:1.2rem}
+.dot{width:5px;height:5px;background:#5a7a3f;border-radius:50%}
+.hero h1{font-family:var(--serif);font-size:3.2rem;font-weight:500;line-height:1.15;margin-bottom:.6rem}
+.hero h1 .script{font-family:var(--script);font-weight:600;color:#c9789a;font-size:1.1em}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:1.2rem;letter-spacing:0.02em}
+.desc{font-size:14px;color:var(--muted);max-width:620px;margin-bottom:1.8rem;line-height:1.7}
+.btns{display:flex;gap:.8rem}
+.btn{display:inline-block;text-decoration:none;font-size:12.5px;font-weight:500;padding:10px 22px;border-radius:100px;letter-spacing:.02em;font-family:var(--sans);cursor:pointer;text-align:center;transition: all 0.2s ease}
+.btn-d{background:var(--ink);color:var(--bg)}
+.btn-d:hover{background: #50403a;}
+.btn-o{background:transparent;color:var(--muted);border:1px solid var(--faint)}
+.btn-o:hover{background: var(--card); color: var(--ink);}
+
+.sec{padding:3rem 0;border-top:1px solid var(--faint);position:relative;z-index:2}
+.sec-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:.5rem}
+.sec-title{font-family:var(--serif);font-size:1.6rem;font-weight:500;margin-bottom:1.8rem}
+
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:2.5rem;align-items: start;}
+.about-text p{font-size:13.5px;color:var(--muted);margin-bottom:.9rem;line-height:1.75}
+.about-text b{color:var(--ink)}
+.info-cards{display:flex;flex-direction:column;gap:.7rem}
+.ic{background:var(--card);border:1px solid var(--faint);border-radius:12px;padding:.9rem 1.2rem;display:flex;gap:12px;align-items: center;}
+.ic-lbl{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.ic-val{font-size:13px;font-weight:500}
+
+/* Project Cards Grid */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.pc{border-radius:18px;padding:1.6rem;border:1px solid rgba(0,0,0,.04);display: flex;flex-direction: column;justify-content: space-between;}
+.pc.pink{background:var(--pink)}.pc.lilac{background:var(--lilac)}
+.pc.mint{background:var(--mint);grid-column:1/-1}.pc.peach{background:var(--peach)}
+.pnum{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-bottom:.6rem}
+.pname{font-family:var(--serif);font-size:1.15rem;font-weight:500;margin-bottom:.5rem}
+.pdesc{font-size:12.5px;color:var(--muted);margin-bottom:.6rem;line-height:1.6}
+.pmeta{font-size:12px;color:var(--muted);margin-bottom:.8rem;line-height:1.5}
+
+.p-summary{margin:1rem 0; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 0.8rem;}
+.p-summary h4{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--ink);letter-spacing:0.04em;margin-top:0.8rem;margin-bottom:0.3rem}
+.p-summary p{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:0.6rem}
+
+.ptags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.8rem}
+.ptag{font-family:var(--mono);font-size:9px;padding:3px 9px;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.08);border-radius:100px;color:var(--muted)}
+.plink{font-size:11.5px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);margin-right:.6rem;text-decoration:none;align-self: flex-start;transition: color 0.2s}
+.plink:hover{color: #c9789a; border-color: #c9789a;}
+
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem}
+.skg{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:.6rem}
+.sk-pills{display:flex;flex-wrap:wrap;gap:6px}
+.skp{font-size:11px;padding:5px 11px;border-radius:100px;background:var(--card);border:1px solid var(--faint);color:var(--muted)}
+
+.ct-title{font-family:var(--serif);font-size:1.25rem;font-weight:500;margin-bottom:.3rem}
+.ct-sub{font-size:12px;color:var(--muted);margin-bottom:1.4rem}
+
+/* Dynamic Certificate Grid: 3 columns on large screens */
+.ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.5rem}
+.cert{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--faint);border-radius:18px 12px 20px 14px;padding:1rem 1.2rem;box-shadow:2px 2px 0px rgba(0,0,0,0.02);text-decoration:none;color:inherit;transition:transform 0.2s ease, box-shadow 0.2s ease}
+.cert:hover{transform:translateY(-2px);box-shadow:4px 4px 0px var(--pink)}
+.cert-icon{width:15px;height:15px;color:#c9789a;flex-shrink:0}
+.cn{font-size:12px;font-weight:500;line-height:1.3}
+.ciss{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.more{text-align:center;font-size:12px;color:var(--muted);margin-top:1rem;cursor:pointer}
+
+.contact-wrap{background:var(--card);border:1px solid var(--faint);border-radius:18px;padding:2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.ch{font-family:var(--serif);font-size:1.6rem;font-weight:500;line-height:1.2;margin-bottom:.5rem}
+.ch .script{font-family:var(--script);font-weight:600;color:#c9789a}
+.csub{font-size:12.5px;color:var(--muted)}
+.clinks{display:flex;flex-direction:column;gap:.6rem}
+.cl{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);padding:.65rem .9rem;border-radius:8px;background:var(--bg);border:1px solid var(--faint);text-decoration:none;transition: border-color 0.2s}
+.cl:hover{border-color: #c9789a; color: var(--ink);}
+
+footer{text-align:center;padding:1.8rem 0 0;font-family:var(--mono);font-size:10px;color:var(--muted);border-top:1px solid var(--faint);margin-top:3rem;position:relative;z-index:2}
+
+/* Fully Responsive Breakpoints */
+@media(max-width:960px){
+  .ct-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:768px){
+  .wrap {
+    padding: 0 1.5rem 2rem;
+  }
+  .about-grid, .proj-grid, .contact-wrap {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .sk-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .ct-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Cherry Blossom Falling Elements -->
+<div class="cherry-blossom-container">
+  <div class="petal p1"></div>
+  <div class="petal p2"></div>
+  <div class="petal p3"></div>
+  <div class="petal p4"></div>
+  <div class="petal p5"></div>
+  <div class="petal p6"></div>
+  <div class="petal p7"></div>
+  <div class="petal p8"></div>
+  <div class="petal p9"></div>
+  <div class="petal p10"></div>
+   <div class="petal p11"></div>
+    <div class="petal p12"></div>
+     <div class="petal p13"></div>
+      <div class="petal p14"></div>
+</div>
+
+<div class="wrap">
+<nav>
+  <span class="logo">mahnoor.</span>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="badge"><span class="dot"></span> Open to internships & collaborations</div>
+    <h1>Hi, I'm <span class="script">Mahnoor.</span></h1>
+    <p class="sub">Software Engineering Student · MUET'28</p>
+    <p class="desc">I engineer robust backend architectures, optimize relational database systems, and build beautiful, responsive applications using C++, Java, SQL, and Python.</p>
+    <div class="btns"><a href="#projects" class="btn btn-d">See my projects</a><a href="#contact" class="btn btn-o">Get in touch</a></div>
+  </div>
+</div>
+
+<div class="sec" id="about">
+  <p class="sec-lbl">01 — About</p>
+  <h2 class="sec-title">A little about me.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <b>Mahnoor Arain</b>, a Software Engineering student at <b>Mehran University of Engineering and Technology</b> (Class of '28). I've just completed my second year exploring C++, Java, and SQL.</p>
+      <p>I've worked on a hackathon project, console-based programs, and a research project that took me into a museum. I like learning by building.</p>
+    </div>
+    <div class="info-cards">
+      <div class="ic"><span>🎓</span><div><p class="ic-lbl">Education</p><p class="ic-val">BE Software Engineering</p><p class="ic-lbl">MUET · Class of 2028</p></div></div>
+      <div class="ic"><span>📍</span><div><p class="ic-lbl">Location</p><p class="ic-val">Latifabad, Sindh, Pakistan</p></div></div>
+      <div class="ic"><span>📖</span><div><p class="ic-lbl">Currently</p><p class="ic-val">Completed 2nd year</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="projects">
+  <p class="sec-lbl">02 — Projects</p>
+  <h2 class="sec-title">Things I've built.</h2>
+  <div class="proj-grid">
+    <div class="pc pink"><p class="pnum">001</p><h3 class="pname">Candle Ordering Portal</h3><p class="pdesc">A console-based online ordering portal for a candle shop, built in C++ — browse scented & non-scented candles and place an order.</p><div class="ptags"><span class="ptag">C++</span><span class="ptag">Console App</span><span class="ptag">OOP</span></div><a class="plink" href="#REPLACE_WITH_GITHUB_CANDLE_PORTAL_LINK" target="_blank">View Code ↗</a></div>
+    <div class="pc lilac"><p class="pnum">002</p><h3 class="pname">Tic-Tac-Toe</h3><p class="pdesc">A two-player Tic-Tac-Toe game, console-based, written in C++ with win-detection logic built from scratch.</p><div class="ptags"><span class="ptag">C++</span><span class="ptag">Console App</span><span class="ptag">Game Logic</span></div><a class="plink" href="#REPLACE_WITH_GITHUB_TICTACTOE_LINK" target="_blank">View Code ↗</a></div>
+    <div class="pc mint">
+      <p class="pnum">003 — Hackathon Project</p>
+      <h3 class="pname">UniResolve — University Complaint Management System</h3>
+      <p class="pdesc">A role-based complaint management system for universities, built in 4 days for the LUMA Hackathon.</p>
+      
+      <div class="p-summary">
+        <h4>My Role: Backend & Media Lead</h4>
+        <p>Engineered core automation services and directed presentation strategy.</p>
+        
+        <h4>Automated Escalation</h4>
+        <p>Built a deadline escalation engine monitoring delays at 15-minute intervals to maintain administrative accountability.</p>
+        
+        <h4>Notifications & Alerts</h4>
+        <p>Configured real-time system alerts and a robust email architecture using Flask-Mail.</p>
+        
+        <h4>Communication Design</h4>
+        <p>Designed the final presentation pitch deck and edited the high-fidelity demonstration video.</p>
+      </div>
+
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">Flask</span><span class="ptag">Flask-Mail</span><span class="ptag">REST API</span><span class="ptag">SQLAlchemy</span></div>
+      <a href="https://devpost.com/software/uniresolve-university-complaint-management-system-bkojt5" target="_blank" class="plink">Devpost ↗</a>
+    </div>
+    <div class="pc peach"><p class="pnum">004 — CS Project</p><h3 class="pname">Mukhi House Museum</h3><p class="pdesc">A research project on the Mukhi House Museum, Hyderabad — exploring its history, conducting an interview, photography, a documentary, and a hand-crafted project chart.</p><p class="pmeta">With Maham Ali Lodhi & Syeda Soofia, under instructor Sitara Taj.</p><div class="ptags"><span class="ptag">Research</span><span class="ptag">Storytelling</span><span class="ptag">Teamwork</span></div><a class="plink" href="https://www.linkedin.com/posts/mahnoor-atta26_softwareengineering-communicationskills-softskills-activity-7464555969809756160-gig2?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFK6keEB-WrgZknRCbJ58PG9Lesa6AdOgLQ" target="_blank">LinkedIn Post ↗</a></div>
+  </div>
+</div>
+
+<div class="sec" id="skills">
+  <p class="sec-lbl">03 — Skills</p>
+  <h2 class="sec-title">What I'm working with.</h2>
+  <div class="sk-grid">
+    <div><p class="skg">Languages</p><div class="sk-pills"><span class="skp">C++</span><span class="skp">Java</span><span class="skp">SQL</span><span class="skp">Python</span><span class="skp">HTML</span><span class="skp">CSS</span></div></div>
+    <div><p class="skg">Tools</p><div class="sk-pills"><span class="skp">Flask</span><span class="skp">REST APIs</span><span class="skp">JWT</span><span class="skp">Git/GitHub</span></div></div>
+    <div><p class="skg">Practices</p><div class="sk-pills"><span class="skp">OOP</span><span class="skp">DB Design</span><span class="skp">Media Lead</span></div></div>
+  </div>
+  <p class="ct-title">Certificates</p>
+  <p class="ct-sub">All issued through Coursera and Microsoft — click to verify.</p>
+  <div class="ct-grid">
+    <a class="cert" href="https://coursera.org/share/ab0b159d3c0fd22d7815e76e483ff1b3" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Stay Ahead of the AI Curve</p><p class="ciss">Google · Coursera</p></div>
+    </a>
+    <a class="cert" href="https://coursera.org/share/1d6f5333c9ea83f3a0208ec517161e72" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Discover the Art of Prompting</p><p class="ciss">Google · Coursera</p></div>
+    </a>
+    <a class="cert" href="https://coursera.org/share/83ebb14bf88dff597e7a40ec419025dc" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Maximize Productivity With AI Tools</p><p class="ciss">Google · Coursera</p></div>
+    </a>
+    <a class="cert" href="https://coursera.org/share/74b21066c3491b11f933c8ea41a5b062" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Introduction to AI</p><p class="ciss">Google · Coursera</p></div>
+    </a>
+    <a class="cert" href="https://coursera.org/share/f402c1a8681c05022e1d8854bdc54357" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Use AI Responsibly</p><p class="ciss">Google · Coursera</p></div>
+    </a>
+    <a class="cert" href="https://coursera.org/share/1960ade47cd0ee08734d7a36d59985bf" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Intro to Networking & Cloud Computing</p><p class="ciss">Microsoft · Coursera</p></div>
+    </a>
+    <a class="cert" href="https://coursera.org/share/fc71141b7ced5c044c43a6cbacf4f959" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Design Patterns</p><p class="ciss">University of Alberta · Coursera</p></div>
+    </a>
+    <a class="cert" href="https://coursera.org/share/7be8da52aa10d192dcb7d1e3379ab517" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Accelerate Your Job Search with AI</p><p class="ciss">Coursera</p></div>
+    </a>
+    <a class="cert" href="https://www.credly.com/badges/e6e816b4-1ac4-4dab-ae17-20f843778c09/linked_in_profile" target="_blank">
+      <svg class="cert-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div><p class="cn">Google Data Analytics Cert.</p><p class="ciss">Coursera</p></div>
+    </a>
+  </div>
+  <p class="more">View full profile on LinkedIn →</p>
+</div>
+
+<div class="sec" id="contact">
+  <p class="sec-lbl">04 — Contact</p>
+  <h2 class="sec-title">Let's connect.</h2>
+  <div class="contact-wrap">
+    <div><h3 class="ch">Open to<br><span class="script">new things.</span></h3><p class="csub">Internships, collaborations, or just a chat about tech!</p></div>
+    <div class="clinks">
+      <a class="cl" href="mailto:mahnoor.2675@gmail.com">✉️ &nbsp;mahnoor.2675@gmail.com</a>
+      <a class="cl" href="https://github.com/Mahnoor-atta" target="_blank">🐙 &nbsp;github.com/Mahnoor-atta</a>
+      <a class="cl" href="https://linkedin.com/in/mahnoor-atta26" target="_blank">💼 &nbsp;linkedin.com/in/mahnoor-atta26</a>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 Mahnoor Arain &nbsp;·&nbsp; Made with ♡ in Pakistan</footer>
+</div>
+</body>
+</html>
